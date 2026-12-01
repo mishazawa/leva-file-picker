@@ -43,14 +43,13 @@ npm run build     # tsup -> dist/ (ESM + CJS + types)
 
 ## Releasing
 
-Pushing a `v*` tag publishes to npm from GitHub Actions (`.github/workflows/release.yml`):
+CI (`.github/workflows/ci.yml`) publishes to npm on every push to `main` whose `package.json` version isn't on npm yet, then tags the commit `vX.Y.Z`. To release, bump the version and merge to `main`:
 
 ```sh
-npm version <major|minor|patch>
-git push --follow-tags
+npm version <major|minor|patch> --no-git-tag-version
 ```
 
 One-time setup, either:
 
-- **Trusted publishing (recommended):** on npmjs.com → package settings → Trusted Publisher, add GitHub Actions with this repo and workflow `release.yml`; or
+- **Trusted publishing (recommended):** on npmjs.com → package settings → Trusted Publisher, add GitHub Actions with this repo and workflow `ci.yml`; or
 - **Token:** add an npm automation token as the `NPM_TOKEN` repository secret.

@@ -12,9 +12,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `npm run typecheck` — `tsc --noEmit` over `src` and `test`.
 - `npm run build` — tsup → `dist/` (ESM `index.js`, CJS `index.cjs`, `.d.ts`/`.d.cts`). The DTS step is slow (~1 min) because it walks leva's types.
 
-## Release
+## CI and release
 
-`.github/workflows/release.yml` publishes to npm when a `v*` tag is pushed (`npm version <x> && git push --follow-tags`); it fails if the tag doesn't match `package.json`'s version. Auth is npm trusted publishing (OIDC) with an `NPM_TOKEN` secret fallback. `ci.yml` runs typecheck/test/build on Node 22 and 24.
+Everything is in `.github/workflows/ci.yml`. The `test` job runs typecheck/test/build on Node 22 and 24. The `publish` job runs on pushes to `main` after `test` passes: it publishes only if `package.json`'s version isn't already on npm, then pushes a `vX.Y.Z` tag — so releasing means bumping the version. Auth is npm trusted publishing (OIDC) with an `NPM_TOKEN` secret fallback. The npm cache key includes the UTC date, so the cache is rebuilt at most once a day.
 
 ## Architecture
 
