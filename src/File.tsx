@@ -1,48 +1,51 @@
-import React from "react";
-
-import { useCallback } from "react";
-import { useInputContext, Components } from "leva/plugin";
-import { DropzoneOptions, useDropzone } from "react-dropzone";
+import React, { useCallback } from "react";
+import { Components, useInputContext, type LevaInputProps } from "leva/plugin";
+import { useDropzone } from "react-dropzone";
 import { DropZone, FileContainer, Instructions, Remove } from "./StyledFile";
+import type { FilePickerSettings, FilePickerValue } from "./types";
+
+const { Label, Row } = Components;
 
 export function FileComponent() {
-  const { label, value, onUpdate, disabled, settings } = useInputContext<any>();
+  const { label, value, onUpdate, disabled, settings } =
+    useInputContext<LevaInputProps<FilePickerValue, FilePickerSettings>>();
 
   const onDrop = useCallback(
-    (acceptedFiles: string | any[]) => {
+    (acceptedFiles: File[]) => {
       if (acceptedFiles.length) onUpdate(acceptedFiles[0]);
     },
     [onUpdate]
   );
 
   const clear = useCallback(
-    (e: { stopPropagation: () => void }) => {
+    (e: React.MouseEvent) => {
       e.stopPropagation();
-      onUpdate(undefined);
+      if (!disabled) onUpdate(undefined);
     },
-    [onUpdate]
+    [onUpdate, disabled]
   );
 
   const { getRootProps, getInputProps, isDragAccept } = useDropzone({
     maxFiles: 1,
+    multiple: false,
     onDrop,
     disabled,
-    accept: settings.accept,
- } as DropzoneOptions);
+    accept: settings?.accept,
+  });
 
-  const { Label, Row } = Components;
   return (
     <Row input>
       <Label>{label}</Label>
       <FileContainer fullwidth={!!value}>
-        {value && <div>{value?.name}</div>}
-        {value && <Remove onClick={clear} disabled={!value} />}
-        {!value && (
-          <DropZone {...(getRootProps({ isDragAccept }) as any)}>
-            <input {...getInputProps()} />
-            <Instructions>
-              {isDragAccept ? "drop file" : "click or drop"}
-            </Instructions>
+        {value ? (
+          <>
+            <div>{value.name}</div>
+            <Remove role="button" aria-label="Remove file" aria-disabled={disabled} disabled={disabled} onClick={clear} />
+          </>
+        ) : (
+          <DropZone {...getRootProps()} isDragAccept={isDragAccept}>
+            <input {...getInputProps()} aria-label={`${label} file input`} />
+            <Instructions>{isDragAccept ? "drop file" : "click or drop"}</Instructions>
           </DropZone>
         )}
       </FileContainer>

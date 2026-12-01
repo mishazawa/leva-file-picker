@@ -1,46 +1,55 @@
 # File picker for leva
 
-```sh 
+A [leva](https://github.com/pmndrs/leva) plugin that adds a single-file click-or-drop control.
+
+```sh
 npm i leva-file-picker
 ```
+
+Requires `leva >= 0.10` and React 18 or 19.
 
 ## API
 
 ```tsx
-
 filePicker({
-    onChange: (file: File) => void,
-    accept?: Record<string, string[]>,
+  accept?: Record<string, string[]>, // react-dropzone accept map
+  // plus any leva input option: onChange, label, disabled, hint, ...
 })
-
 ```
 
 ```tsx
+import { useControls } from "leva";
 import { filePicker } from "leva-file-picker";
 
-function onChange(file: File) {
-  // do something with file
+function onChange(file: File | undefined) {
+  // called with the picked File, or undefined when it is cleared
 }
 
-const accept = {
-    "text/csv": [".csv"]
-};
-
 const controls = useControls({
-    File: filePicker({ onChange, accept }),
+  File: filePicker({ onChange, accept: { "text/csv": [".csv"] } }),
 });
 ```
 
-### Maintenance
+`onChange` is leva's own option, so it receives `(value, path, context)` and is also called once on mount with `undefined` (`context.initial === true`). Without `onChange`, read the file from the value `useControls` returns.
 
-- clone `leva` original repo
+## Development
 
-- drop this repo to `/packages` dir
+```sh
+npm install
+npm test          # vitest (jsdom)
+npm run typecheck
+npm run build     # tsup -> dist/ (ESM + CJS + types)
+```
 
-- `yarn` from root dir
+## Releasing
 
-- `cd packages/leva-file-picker`
+CI (`.github/workflows/ci.yml`) publishes to npm on every push to `main` whose `package.json` version isn't on npm yet, then tags the commit `vX.Y.Z`. To release, bump the version and merge to `main`:
 
-- `npm version <major|minor|patch>`
+```sh
+npm version <major|minor|patch> --no-git-tag-version
+```
 
-- `npm publish`
+One-time setup, either:
+
+- **Trusted publishing (recommended):** on npmjs.com → package settings → Trusted Publisher, add GitHub Actions with this repo and workflow `ci.yml`; or
+- **Token:** add an npm automation token as the `NPM_TOKEN` repository secret.
