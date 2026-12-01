@@ -8,7 +8,7 @@ export const FileContainer = styled("div", {
   variants: {
     fullwidth: {
       true: {
-        gridTemplateColumns: "$sizes$rowHeight auto 20px",
+        gridTemplateColumns: "minmax(0, 1fr) 20px",
       },
     },
   },
@@ -39,6 +39,13 @@ export const DropZone = styled("div", {
   },
 });
 
+export const FileName = styled("div", {
+  minWidth: 0,
+  overflow: "hidden",
+  textOverflow: "ellipsis",
+  whiteSpace: "nowrap",
+});
+
 export const Instructions = styled("div", {
   fontSize: "0.8em",
   height: "100%",
@@ -47,10 +54,10 @@ export const Instructions = styled("div", {
 
 export const Remove = styled("div", {
   $flexCenter: "",
-  top: "0",
-  right: "0",
-  marginRight: "$sm",
-  height: "100%",
+  // Anchor the absolutely positioned ✕ strokes to this cell, not the container.
+  position: "relative",
+  width: 20,
+  height: "$rowHeight",
   cursor: "pointer",
 
   variants: {

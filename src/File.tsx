@@ -1,7 +1,7 @@
 import React, { useCallback } from "react";
 import { Components, useInputContext, type LevaInputProps } from "leva/plugin";
 import { useDropzone } from "react-dropzone";
-import { DropZone, FileContainer, Instructions, Remove } from "./StyledFile";
+import { DropZone, FileContainer, FileName, Instructions, Remove } from "./StyledFile";
 import type { FilePickerSettings, FilePickerValue } from "./types";
 
 const { Label, Row } = Components;
@@ -39,7 +39,7 @@ export function FileComponent() {
       <FileContainer fullwidth={!!value}>
         {value ? (
           <>
-            <div>{value.name}</div>
+            <FileName title={value.name}>{value.name}</FileName>
             <Remove role="button" aria-label="Remove file" aria-disabled={disabled} disabled={disabled} onClick={clear} />
           </>
         ) : (
