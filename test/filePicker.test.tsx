@@ -40,7 +40,8 @@ describe("filePicker in a leva panel", () => {
     await act(() => user.upload(fileInput(), file));
 
     await waitFor(() => expect(onChange).toHaveBeenLastCalledWith(file, "File", expect.anything()));
-    expect(screen.getByText("data.csv")).toBeInTheDocument();
+    // Full name stays available on hover when a long name is truncated.
+    expect(screen.getByText("data.csv")).toHaveAttribute("title", "data.csv");
   });
 
   it("returns the file from useControls when there is no onChange", async () => {
