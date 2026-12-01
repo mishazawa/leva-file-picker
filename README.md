@@ -2,6 +2,9 @@
 
 A [leva](https://github.com/pmndrs/leva) plugin that adds a single-file click-or-drop control.
 
+<!-- Absolute URL so the image also shows on npmjs.com (docs/ isn't in the published package). -->
+<img src="https://raw.githubusercontent.com/mishazawa/leva-file-picker/main/docs/screenshot.png" alt="leva panel with three file pickers: one with a picked file, one empty, one disabled" width="368">
+
 ```sh
 npm i leva-file-picker
 ```
